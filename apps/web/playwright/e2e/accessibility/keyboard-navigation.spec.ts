@@ -129,6 +129,8 @@ test.describe("Landmark navigation tests", () => {
 
         // Close the room
         await page.goto("/#/home");
+        await expect(page.locator(".mx_HomePage")).toBeVisible();
+        await expect(page.locator(".mx_MessageComposer")).toHaveCount(0);
 
         // Pressing Control+F6 will first focus the space button
         await page.keyboard.press("ControlOrMeta+F6");
