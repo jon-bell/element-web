@@ -239,8 +239,13 @@ test.describe("Sliding Sync", () => {
         const roomNames = ["Room to Join", "Room to Reject", "Room to Rescind"];
         const roomRescind = await bot.evaluate(
             async (client, { roomNames, clientUserId }) => {
-                const rooms = await Promise.all(roomNames.map((name) => client.createRoom({ name })));
-                await Promise.all(rooms.map((room) => client.invite(room.room_id, clientUserId)));
+                const rooms = [];
+                for (const name of roomNames) {
+                    rooms.push(await client.createRoom({ name }));
+                }
+                for (const room of rooms) {
+                    await client.invite(room.room_id, clientUserId);
+                }
                 return rooms[2].room_id;
             },
             { roomNames, clientUserId },
